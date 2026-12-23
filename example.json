@@ -1,0 +1,622 @@
+{
+  "Reze": {
+    "positive": "reze \\(chainsaw man\\), 1girl, solo, dark purple hair, green eyes, parted bangs, sidelocks",
+    "negative": "",
+    "children": {
+      "Default": {
+        "positive": "white sleeveless blouse, collared shirt, button-up shirt, tucked-in shirt, black high-waisted shorts, black ribbon tie",
+        "negative": "apron, long pants, skirt",
+        "children": {
+          "Hair": {
+            "positive": "",
+            "negative": "",
+            "children": {
+              "Bun": {
+                "positive": "low bun, tied hair, loose sidelocks",
+                "negative": "",
+                "children": {}
+              },
+              "Loose": {
+                "positive": "shoulder-length hair, hair down",
+                "negative": "hair bun",
+                "children": {}
+              }
+            }
+          },
+          "Neck": {
+            "positive": "",
+            "negative": "",
+            "children": {
+              "Pin": {
+                "positive": "black choker, ring choker, pull tab on choker",
+                "negative": "",
+                "children": {}
+              },
+              "Plain": {
+                "positive": "black choker",
+                "negative": "pull tab, ring choker",
+                "children": {}
+              }
+            }
+          },
+          "Legs": {
+            "positive": "",
+            "negative": "",
+            "children": {
+              "Stockings": {
+                "positive": "black thighhighs, thigh-high stockings",
+                "negative": "",
+                "children": {}
+              },
+              "Tights": {
+                "positive": "black pantyhose, sheer tights",
+                "negative": "thighhighs",
+                "children": {}
+              },
+              "Socks": {
+                "positive": "black kneehighs, knee socks",
+                "negative": "pantyhose, thighhighs",
+                "children": {}
+              }
+            }
+          },
+          "Shoes": {
+            "positive": "",
+            "negative": "",
+            "children": {
+              "Loafers": {
+                "positive": "black loafers, leather shoes",
+                "negative": "",
+                "children": {}
+              },
+              "Sneakers": {
+                "positive": "white sneakers",
+                "negative": "loafers",
+                "children": {}
+              }
+            }
+          }
+        }
+      },
+      "Cafe": {
+        "positive": "light blue long-sleeved collared shirt, button-up shirt, loose blue pants, casual work clothes",
+        "negative": "shorts, skirt, sleeveless blouse",
+        "children": {
+          "Hair": {
+            "positive": "",
+            "negative": "",
+            "children": {
+              "Bun": {
+                "positive": "low bun, tied hair, loose sidelocks",
+                "negative": "",
+                "children": {}
+              },
+              "Loose": {
+                "positive": "shoulder-length hair, hair down",
+                "negative": "hair bun",
+                "children": {}
+              }
+            }
+          },
+          "Neck": {
+            "positive": "",
+            "negative": "",
+            "children": {
+              "Pin": {
+                "positive": "black choker, ring choker, pull tab on choker",
+                "negative": "",
+                "children": {}
+              },
+              "Plain": {
+                "positive": "black choker",
+                "negative": "pull tab, ring choker",
+                "children": {}
+              }
+            }
+          },
+          "Apron": {
+            "positive": "",
+            "negative": "",
+            "children": {
+              "White": {
+                "positive": "white apron, bib apron, waist ties",
+                "negative": "",
+                "children": {}
+              },
+              "Off": {
+                "positive": "",
+                "negative": "apron",
+                "children": {}
+              }
+            }
+          },
+          "Shoes": {
+            "positive": "",
+            "negative": "",
+            "children": {
+              "Sneakers": {
+                "positive": "black sneakers, white soles",
+                "negative": "",
+                "children": {}
+              },
+              "Loafers": {
+                "positive": "black loafers",
+                "negative": "sneakers",
+                "children": {}
+              }
+            }
+          },
+          "Extra": {
+            "positive": "",
+            "negative": "",
+            "children": {
+              "Tray": {
+                "positive": "holding tray, serving tray",
+                "negative": "",
+                "children": {}
+              },
+              "Coffee": {
+                "positive": "holding cup, coffee cup",
+                "negative": "",
+                "children": {}
+              }
+            }
+          }
+        }
+      },
+      "Casual": {
+        "positive": "casual clothes, summer clothes",
+        "negative": "",
+        "children": {
+          "Hair": {
+            "positive": "",
+            "negative": "",
+            "children": {
+              "Bun": {
+                "positive": "low bun, tied hair",
+                "negative": "",
+                "children": {}
+              },
+              "Loose": {
+                "positive": "shoulder-length hair, hair down",
+                "negative": "hair bun",
+                "children": {}
+              },
+              "Clip": {
+                "positive": "hairclip",
+                "negative": "",
+                "children": {}
+              }
+            }
+          },
+          "Neck": {
+            "positive": "",
+            "negative": "",
+            "children": {
+              "Pin": {
+                "positive": "black choker, ring choker, pull tab on choker",
+                "negative": "",
+                "children": {}
+              },
+              "Plain": {
+                "positive": "black choker",
+                "negative": "pull tab, ring choker",
+                "children": {}
+              }
+            }
+          },
+          "Fit": {
+            "positive": "",
+            "negative": "",
+            "children": {
+              "Dress": {
+                "positive": "white floral sundress, floral print, sleeveless dress",
+                "negative": "shorts, t-shirt",
+                "children": {}
+              },
+              "Tee": {
+                "positive": "white t-shirt, denim shorts",
+                "negative": "dress",
+                "children": {}
+              }
+            }
+          },
+          "Shoes": {
+            "positive": "",
+            "negative": "",
+            "children": {
+              "Sneakers": {
+                "positive": "canvas sneakers",
+                "negative": "",
+                "children": {}
+              },
+              "Sandals": {
+                "positive": "flat sandals, strappy sandals",
+                "negative": "",
+                "children": {}
+              }
+            }
+          },
+          "Extra": {
+            "positive": "",
+            "negative": "",
+            "children": {
+              "Tote": {
+                "positive": "canvas tote bag, shoulder bag",
+                "negative": "",
+                "children": {}
+              },
+              "Ice Cream": {
+                "positive": "holding ice cream cone",
+                "negative": "",
+                "children": {}
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "Yor": {
+    "positive": "yor forger, 1girl, solo, black hair, red eyes, long hair, parted bangs, long sidelocks",
+    "negative": "",
+    "children": {
+      "Assassin": {
+        "positive": "thorn princess, black halter dress, sleeveless dress, backless dress, asymmetrical dress, high slit, red inner lining, red rose print",
+        "negative": "sweater, apron, office uniform",
+        "children": {
+          "Hair": {
+            "positive": "",
+            "negative": "",
+            "children": {
+              "Updo": {
+                "positive": "braided updo, hair bun, long sidelocks",
+                "negative": "",
+                "children": {}
+              },
+              "Loose": {
+                "positive": "long hair, hair down",
+                "negative": "hair bun, braided updo",
+                "children": {}
+              }
+            }
+          },
+          "Head": {
+            "positive": "",
+            "negative": "",
+            "children": {
+              "Gold": {
+                "positive": "gold hairband, gold rose hair ornaments",
+                "negative": "",
+                "children": {}
+              },
+              "None": {
+                "positive": "",
+                "negative": "hairband, hair ornament",
+                "children": {}
+              }
+            }
+          },
+          "Neck": {
+            "positive": "",
+            "negative": "",
+            "children": {
+              "Choker": {
+                "positive": "black choker, black neck strap",
+                "negative": "",
+                "children": {}
+              }
+            }
+          },
+          "Jewels": {
+            "positive": "",
+            "negative": "",
+            "children": {
+              "Earrings": {
+                "positive": "gold earrings, spike earrings, drop earrings",
+                "negative": "",
+                "children": {}
+              }
+            }
+          },
+          "Hands": {
+            "positive": "",
+            "negative": "",
+            "children": {
+              "Gloves": {
+                "positive": "black fingerless gloves, long gloves",
+                "negative": "",
+                "children": {}
+              }
+            }
+          },
+          "Shoes": {
+            "positive": "",
+            "negative": "",
+            "children": {
+              "Boots": {
+                "positive": "black thigh-high boots, high heels, over-knee boots",
+                "negative": "",
+                "children": {}
+              },
+              "Heels": {
+                "positive": "black pumps, high heels",
+                "negative": "boots",
+                "children": {}
+              }
+            }
+          },
+          "Weapons": {
+            "positive": "",
+            "negative": "",
+            "children": {
+              "Needles": {
+                "positive": "holding golden stiletto weapons, dual wielding",
+                "negative": "",
+                "children": {}
+              },
+              "None": {
+                "positive": "",
+                "negative": "weapon, knife, blade",
+                "children": {}
+              }
+            }
+          }
+        }
+      },
+      "Home": {
+        "positive": "red off-shoulder sweater dress, knit dress, long sleeves, ribbed knit, red dress",
+        "negative": "assassin dress, office uniform",
+        "children": {
+          "Hair": {
+            "positive": "",
+            "negative": "",
+            "children": {
+              "Updo": {
+                "positive": "braided updo, hair bun, long sidelocks, white hairband",
+                "negative": "",
+                "children": {}
+              },
+              "Loose": {
+                "positive": "long hair, hair down, white hairband",
+                "negative": "hair bun, braided updo",
+                "children": {}
+              }
+            }
+          },
+          "Jewels": {
+            "positive": "",
+            "negative": "",
+            "children": {
+              "Earrings": {
+                "positive": "gold earrings, spike earrings, drop earrings",
+                "negative": "",
+                "children": {}
+              }
+            }
+          },
+          "Legs": {
+            "positive": "",
+            "negative": "",
+            "children": {
+              "Tights": {
+                "positive": "black pantyhose, opaque tights",
+                "negative": "",
+                "children": {}
+              },
+              "Socks": {
+                "positive": "white ankle socks",
+                "negative": "pantyhose, leggings",
+                "children": {}
+              }
+            }
+          },
+          "Shoes": {
+            "positive": "",
+            "negative": "",
+            "children": {
+              "Boots": {
+                "positive": "brown ankle boots, low heels",
+                "negative": "",
+                "children": {}
+              },
+              "Slippers": {
+                "positive": "house slippers",
+                "negative": "",
+                "children": {}
+              },
+              "Bare": {
+                "positive": "barefoot",
+                "negative": "shoes, boots, slippers",
+                "children": {}
+              }
+            }
+          },
+          "Apron": {
+            "positive": "",
+            "negative": "",
+            "children": {
+              "Red": {
+                "positive": "red apron",
+                "negative": "",
+                "children": {}
+              },
+              "White": {
+                "positive": "white apron",
+                "negative": "",
+                "children": {}
+              },
+              "Off": {
+                "positive": "",
+                "negative": "apron",
+                "children": {}
+              }
+            }
+          }
+        }
+      },
+      "Work": {
+        "positive": "office lady, white long-sleeved collared shirt, green vest, buttoned vest, green pencil skirt, office uniform",
+        "negative": "sweater, apron, black dress",
+        "children": {
+          "Hair": {
+            "positive": "",
+            "negative": "",
+            "children": {
+              "Updo": {
+                "positive": "braided updo, hair bun, long sidelocks, white hairband",
+                "negative": "",
+                "children": {}
+              },
+              "Loose": {
+                "positive": "long hair, hair down, white hairband",
+                "negative": "hair bun, braided updo",
+                "children": {}
+              }
+            }
+          },
+          "Jewels": {
+            "positive": "",
+            "negative": "",
+            "children": {
+              "Earrings": {
+                "positive": "gold earrings, spike earrings, drop earrings",
+                "negative": "",
+                "children": {}
+              }
+            }
+          },
+          "Legs": {
+            "positive": "",
+            "negative": "",
+            "children": {
+              "Tights": {
+                "positive": "black pantyhose",
+                "negative": "",
+                "children": {}
+              },
+              "Bare": {
+                "positive": "bare legs",
+                "negative": "pantyhose, stockings",
+                "children": {}
+              }
+            }
+          },
+          "Shoes": {
+            "positive": "",
+            "negative": "",
+            "children": {
+              "Pumps": {
+                "positive": "black pumps, low heels",
+                "negative": "",
+                "children": {}
+              },
+              "Flats": {
+                "positive": "black flats",
+                "negative": "",
+                "children": {}
+              }
+            }
+          },
+          "Extra": {
+            "positive": "",
+            "negative": "",
+            "children": {
+              "Folder": {
+                "positive": "holding folder, documents",
+                "negative": "",
+                "children": {}
+              },
+              "Bag": {
+                "positive": "handbag",
+                "negative": "",
+                "children": {}
+              }
+            }
+          }
+        }
+      },
+      "Cruise": {
+        "positive": "dark blue sleeveless dress, white belt, summer dress, vacation outfit",
+        "negative": "office uniform, sweater, assassin dress",
+        "children": {
+          "Hair": {
+            "positive": "",
+            "negative": "",
+            "children": {
+              "Loose": {
+                "positive": "hair down, long hair",
+                "negative": "",
+                "children": {}
+              },
+              "Updo": {
+                "positive": "braided updo, long sidelocks",
+                "negative": "",
+                "children": {}
+              }
+            }
+          },
+          "Head": {
+            "positive": "",
+            "negative": "",
+            "children": {
+              "Hat": {
+                "positive": "wide-brimmed sun hat, flower on hat, blue ribbon",
+                "negative": "",
+                "children": {}
+              },
+              "None": {
+                "positive": "",
+                "negative": "hat",
+                "children": {}
+              }
+            }
+          },
+          "Jewels": {
+            "positive": "",
+            "negative": "",
+            "children": {
+              "Pearls": {
+                "positive": "pearl necklace",
+                "negative": "",
+                "children": {}
+              },
+              "Earrings": {
+                "positive": "gold earrings",
+                "negative": "",
+                "children": {}
+              }
+            }
+          },
+          "Shoes": {
+            "positive": "",
+            "negative": "",
+            "children": {
+              "Sandals": {
+                "positive": "flat sandals",
+                "negative": "",
+                "children": {}
+              },
+              "Bare": {
+                "positive": "barefoot",
+                "negative": "shoes, sandals",
+                "children": {}
+              }
+            }
+          },
+          "Extra": {
+            "positive": "",
+            "negative": "",
+            "children": {
+              "Tote": {
+                "positive": "beach tote bag",
+                "negative": "",
+                "children": {}
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
