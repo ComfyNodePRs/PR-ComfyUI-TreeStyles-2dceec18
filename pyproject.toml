@@ -1,7 +1,7 @@
 [project]
 name = "ComfyUI-TreeStyles"
 version = "1.0.0"
-description = "Create, organize, and use reusable hierarchical style and outfit prompt presets in ComfyUI."
+description = "Highly Efficient Branching Styles Node & JSON Creator for ComfyUI."
 license = { text = "MIT License" }
 requires-python = ">=3.9"
 dependencies = []
