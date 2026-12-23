@@ -37,8 +37,8 @@ def auto_label(text: str, group: bool) -> str:
     return label[:1].upper() + label[1:]
 
 
-def escape_parentheses(tags: str) -> str:
-    return re.sub(r"\\*([()])", lambda match: "\\" + match[1], tags)
+def normalize_parentheses(tags: str) -> str:
+    return re.sub(r"\\+([()])", lambda match: "\\" + match[1], tags)
 
 
 def entry_fields(row: dict) -> tuple[str, str, str]:
@@ -83,8 +83,8 @@ def build_tree(rows: object, parent: tuple[str, ...] = (), depth: int = 0) -> di
             where = " / ".join(parent) or "root"
             raise ValueError(f'Duplicate name "{name}" at {where}. Use unique names within a branch.')
         result[name] = {
-            "positive": escape_parentheses(positive),
-            "negative": escape_parentheses(negative),
+            "positive": normalize_parentheses(positive),
+            "negative": normalize_parentheses(negative),
             "children": build_tree(children, (*parent, name), depth + 1),
         }
     return result

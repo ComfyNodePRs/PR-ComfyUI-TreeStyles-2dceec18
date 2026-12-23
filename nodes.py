@@ -11,37 +11,50 @@ BASE_DIR = Path(__file__).parent
 
 
 def list_json_files() -> list[str]:
-    files = sorted(p.name for p in BASE_DIR.glob("*.json"))
-    return files if files else ["example.json"]
+    return sorted(p.name for p in BASE_DIR.glob("*.json") if p.is_file() and p.resolve().parent == BASE_DIR.resolve())
 
 
-def load_tree(filename: str) -> dict[str, Any]:
+def load_tree(filename: str, *, strict: bool = False) -> dict[str, Any]:
     path = (BASE_DIR / Path(filename).name).resolve()
-    if path.parent != BASE_DIR.resolve() or not path.exists():
+    if path.parent != BASE_DIR.resolve() or not path.is_file():
+        if strict:
+            raise FileNotFoundError(filename)
         return {}
     with path.open("r", encoding="utf-8") as f:
         data = json.load(f)
-    return data if isinstance(data, dict) else {}
+    if not isinstance(data, dict):
+        if strict:
+            raise ValueError("Expected a JSON object.")
+        return {}
+    return data
 
 
 def _split_tags(text: str) -> list[str]:
     return [t.strip() for t in text.split(",") if t.strip()]
 
 
+def _clean_prefix(text: str) -> str:
+    return text.strip().rstrip(", \t\r\n")
+
+
 class TreeStyles:
     @classmethod
     def INPUT_TYPES(cls):
-        files = list_json_files()
+        files = list_json_files() or ["example.json"]
         default_file = "example.json" if "example.json" in files else files[0]
         return {
             "required": {
                 "style_file": (files, {"default": default_file}),
                 "selected_paths": ("STRING", {"default": "[]", "multiline": False}),
             },
+            "optional": {
+                "+Prompt": ("STRING", {"forceInput": True, "default": ""}),
+                "-Prompt": ("STRING", {"forceInput": True, "default": ""}),
+            },
         }
 
     @classmethod
-    def IS_CHANGED(cls, style_file: str, selected_paths: str = "[]"):
+    def IS_CHANGED(cls, style_file: str, selected_paths: str = "[]", **prefixes):
         path = (BASE_DIR / Path(style_file).name).resolve()
         if path.parent != BASE_DIR.resolve():
             return ""
@@ -55,7 +68,7 @@ class TreeStyles:
     FUNCTION = "generate"
     CATEGORY = "Tree Styles"
 
-    def generate(self, style_file: str, selected_paths: str = "[]"):
+    def generate(self, style_file: str, selected_paths: str = "[]", **prefixes):
         tree = load_tree(style_file)
 
         try:
@@ -86,7 +99,15 @@ class TreeStyles:
         pos_out = ", ".join(dict.fromkeys(pos_tags))
         neg_out = ", ".join(dict.fromkeys(neg_tags))
 
-        return (pos_out, neg_out)
+        pos_prefix = _clean_prefix(prefixes.get("+Prompt", ""))
+        neg_prefix = _clean_prefix(prefixes.get("-Prompt", ""))
+        positive = ", ".join(filter(None, (pos_prefix, pos_out)))
+        negative = ", ".join(filter(None, (neg_prefix, neg_out)))
+
+        return {
+            "ui": {"positive_prefix": [pos_prefix], "negative_prefix": [neg_prefix]},
+            "result": (positive, negative),
+        }
 
 
 NODE_CLASS_MAPPINGS = {

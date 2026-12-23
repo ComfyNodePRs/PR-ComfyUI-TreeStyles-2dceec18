@@ -19,7 +19,14 @@ async def get_files(request):
 @PromptServer.instance.routes.get("/tree_styles/data")
 async def get_data(request):
     filename = request.query.get("file", "example.json")
-    return web.json_response(load_tree(filename))
+    if filename not in list_json_files():
+        raise web.HTTPNotFound(text="Style file not found.")
+    try:
+        return web.json_response(load_tree(filename, strict=True))
+    except FileNotFoundError:
+        raise web.HTTPNotFound(text="Style file not found.")
+    except (OSError, ValueError):
+        raise web.HTTPBadRequest(text="Could not read style JSON.")
 
 
 __all__ = ["NODE_CLASS_MAPPINGS", "NODE_DISPLAY_NAME_MAPPINGS", "WEB_DIRECTORY"]

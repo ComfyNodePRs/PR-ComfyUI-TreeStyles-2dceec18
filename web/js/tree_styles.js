@@ -14,25 +14,18 @@ const STYLE_CSS = `
     border-radius: 6px;
     padding: 8px;
     box-sizing: border-box;
-    max-height: 440px;
-    overflow-y: auto;
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    min-height: 0;
+    max-width: none;
+    overflow: hidden;
 }
-.ts-toolbar {
-    display: flex;
-    gap: 6px;
-    align-items: center;
-}
-.ts-btn-small {
-    background: #2e2e3a;
-    color: #d8d8e6;
-    border: 1px solid #48485a;
-    border-radius: 4px;
-    padding: 3px 8px;
-    font-size: 11px;
-    cursor: pointer;
-}
-.ts-btn-small:hover {
-    background: #3d3d4f;
+.ts-tree-host {
+    flex: 1 1 auto;
+    min-height: 0;
+    min-width: 0;
+    overflow: auto;
 }
 .ts-branch {
     display: flex;
@@ -75,6 +68,9 @@ const STYLE_CSS = `
     color: #a8b3cf;
     line-height: 1.35;
     word-break: break-word;
+    flex: 0 1 auto;
+    max-height: 45%;
+    overflow: auto;
 }
 .ts-preview b {
     color: #79a7f2;
@@ -82,6 +78,7 @@ const STYLE_CSS = `
 .ts-preview .neg {
     color: #e07b7b;
 }
+.ts-prefix-note { color: #9ba3b9; margin-top: 4px; }
 `;
 
 function injectStyles() {
@@ -126,38 +123,34 @@ app.registerExtension({
 
             let treeData = {};
             let loadRequest = 0;
+            let prefixes = { "+Prompt": null, "-Prompt": null };
             const selectedSet = new Set();
 
             const container = document.createElement("div");
             container.className = "ts-root";
 
-            const toolbar = document.createElement("div");
-            toolbar.className = "ts-toolbar";
-
-            const refreshBtn = document.createElement("button");
-            refreshBtn.className = "ts-btn-small";
-            refreshBtn.textContent = "↻ Refresh JSON";
-
-            const clearBtn = document.createElement("button");
-            clearBtn.className = "ts-btn-small";
-            clearBtn.textContent = "✕ Clear Selection";
-
-            toolbar.appendChild(refreshBtn);
-            toolbar.appendChild(clearBtn);
-
             const treeHost = document.createElement("div");
+            treeHost.className = "ts-tree-host";
             const preview = document.createElement("div");
             preview.className = "ts-preview";
 
-            container.appendChild(toolbar);
             container.appendChild(treeHost);
             container.appendChild(preview);
 
+            const containerNode = this;
             const domWidget = this.addDOMWidget("tree_ui", "custom", container, {
                 serialize: false,
                 hideOnZoom: false,
+                hideInPanel: true,
+                getMinHeight: () => 160,
+                getHeight: () => "100%",
+                afterResize() { this.width = this.node?.size?.[0] ?? containerNode.size[0]; },
+                onDraw(widget) {
+                    const width = containerNode.size?.[0];
+                    if (Number.isFinite(width) && widget.width !== width) widget.width = width;
+                },
             });
-            domWidget.computeSize = () => [360, 290];
+            domWidget.width = this.size?.[0];
             domWidget.serialize = false;
             domWidget.options.serialize = false;
 
@@ -190,6 +183,8 @@ app.registerExtension({
                 }
             };
 
+            const connected = name => this.inputs?.some(input => input.name === name && input.link != null);
+
             const updatePreview = () => {
                 const pos = [];
                 const neg = [];
@@ -198,16 +193,20 @@ app.registerExtension({
                     let cur = treeData;
                     for (let i = 0; i < path.length; i++) {
                         const seg = path[i];
-                        if (!cur || !cur[seg]) break;
-                        if (i === path.length - 1) {
-                            pos.push(...splitTags(cur[seg].positive));
-                            neg.push(...splitTags(cur[seg].negative));
-                        }
-                        cur = cur[seg].children || {};
+                        if (!cur || !Object.prototype.hasOwnProperty.call(cur, seg)) break;
+                        const entry = cur[seg];
+                        if (!entry || typeof entry !== "object") break;
+                        pos.push(...splitTags(String(entry.positive ?? "")));
+                        neg.push(...splitTags(String(entry.negative ?? "")));
+                        cur = entry.children || {};
                     }
                 }
-                const uniquePos = [...new Set(pos)].join(", ");
-                const uniqueNeg = [...new Set(neg)].join(", ");
+                const combined = (name, tags) => [
+                    connected(name) ? prefixes[name] : "",
+                    [...new Set(tags)].join(", "),
+                ].filter(Boolean).join(", ");
+                const uniquePos = combined("+Prompt", pos);
+                const uniqueNeg = combined("-Prompt", neg);
                 const promptLine = (label, tags, className = "") => {
                     const line = document.createElement("div");
                     const heading = document.createElement("b");
@@ -220,6 +219,15 @@ app.registerExtension({
                     promptLine("+Prompt:", uniquePos),
                     promptLine("-Prompt:", uniqueNeg, "neg"),
                 );
+                const links = ["+Prompt", "-Prompt"].filter(connected);
+                if (links.length) {
+                    const note = document.createElement("div");
+                    note.className = "ts-prefix-note";
+                    note.textContent = links.some(name => prefixes[name] === null)
+                        ? "Connected prefixes appear after running."
+                        : "Connected prefixes shown from the last run.";
+                    preview.append(note);
+                }
             };
 
             const renderBranch = (mapObj, parentPath, mountEl) => {
@@ -275,26 +283,10 @@ app.registerExtension({
                 this.setDirtyCanvas(true, true);
             };
 
-            const loadData = async (forceRefreshFiles = false) => {
+            const loadData = async () => {
                 const request = ++loadRequest;
                 treeHost.textContent = "Loading styles…";
                 try {
-                    if (forceRefreshFiles && fileWidget) {
-                        const fRes = await api.fetchApi("/tree_styles/files");
-                        if (request !== loadRequest) return;
-                        if (!fRes.ok) throw new Error(`HTTP ${fRes.status}`);
-                        const { files } = await fRes.json();
-                        if (request !== loadRequest) return;
-                        if (Array.isArray(files) && files.length) {
-                            fileWidget.options.values = files;
-                            if (!files.includes(fileWidget.value)) {
-                                fileWidget.value = files[0];
-                                selectedSet.clear();
-                                syncHidden();
-                            }
-                        }
-                    }
-
                     const filename = fileWidget?.value || "example.json";
                     const res = await api.fetchApi(
                         `/tree_styles/data?file=${encodeURIComponent(filename)}`
@@ -319,38 +311,53 @@ app.registerExtension({
                 }
             };
 
-            refreshBtn.addEventListener("click", (e) => {
-                e.stopPropagation();
-                loadData(true);
-            });
-
-            clearBtn.addEventListener("click", (e) => {
-                e.stopPropagation();
-                selectedSet.clear();
-                syncHidden();
-                renderTree();
-            });
-
             if (fileWidget) {
                 const origCb = fileWidget.callback;
                 fileWidget.callback = (val) => {
                     origCb?.call(this, val);
                     selectedSet.clear();
                     syncHidden();
-                    loadData(false);
+                    loadData();
                 };
             }
+
+            const origConnectionsChange = this.onConnectionsChange;
+            this.onConnectionsChange = function (type, slot) {
+                const result = origConnectionsChange?.apply(this, arguments);
+                const name = this.inputs?.[slot]?.name;
+                if (type === 1 && Object.prototype.hasOwnProperty.call(prefixes, name)) {
+                    prefixes[name] = null;
+                    updatePreview();
+                }
+                return result;
+            };
+
+            const origExecuted = this.onExecuted;
+            this.onExecuted = function (message) {
+                const result = origExecuted?.apply(this, arguments);
+                if (typeof message?.positive_prefix?.[0] === "string") {
+                    prefixes["+Prompt"] = message.positive_prefix[0];
+                }
+                if (typeof message?.negative_prefix?.[0] === "string") {
+                    prefixes["-Prompt"] = message.negative_prefix[0];
+                }
+                updatePreview();
+                this.setDirtyCanvas?.(true, true);
+                return result;
+            };
 
             const origConfigure = this.onConfigure;
             this.onConfigure = function (info) {
                 origConfigure?.apply(this, arguments);
+                prefixes = { "+Prompt": null, "-Prompt": null };
                 loadSelectedFromHidden();
-                loadData(false);
+                loadData();
             };
 
             this.setSize([380, 380]);
+            domWidget.width = this.size[0];
             loadSelectedFromHidden();
-            loadData(false);
+            loadData();
 
             return r;
         };
