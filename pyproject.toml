@@ -1,5 +1,5 @@
 [project]
-name = "treestyles"
+name = "ComfyUI-TreeStyles"
 version = "1.0.0"
 description = "Create, organize, and use reusable hierarchical style and outfit prompt presets in ComfyUI."
 license = { text = "MIT License" }
