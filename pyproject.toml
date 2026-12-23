@@ -14,6 +14,6 @@ Repository = "https://github.com/SuperMegaMan97/ComfyUI-TreeStyles"
 "Bug Tracker" = "https://github.com/SuperMegaMan97/ComfyUI-TreeStyles/issues"
 
 [tool.comfy]
-PublisherId = "SuperMegaMan97"
+PublisherId = "supermegaman97"
 DisplayName = "ComfyUI-TreeStyles"
 Icon = "https://raw.githubusercontent.com/SuperMegaMan97/ComfyUI-TreeStyles/main/icon.webp"
