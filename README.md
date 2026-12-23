@@ -1,5 +1,13 @@
 # ComfyUI-TreeStyles
 
+<p align="center">
+  <img src="https://raw.githubusercontent.com/SuperMegaMan97/ComfyUI-TreeStyles/main/icon.webp" alt="ComfyUI-TreeStyles icon" width="256" />
+</p>
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/SuperMegaMan97/ComfyUI-TreeStyles/main/example.webp" alt="ComfyUI-TreeStyles icon" width="256" />
+</p>
+
 **Build, organize, and reuse prompts with a clickable style tree.**
 
 ComfyUI-TreeStyles adds two lightweight custom nodes for managing hierarchical positive and negative prompts. Create reusable character presets, outfits, expressions, poses, and other styles without manually editing JSON.

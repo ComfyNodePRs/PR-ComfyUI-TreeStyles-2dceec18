@@ -1,0 +1,19 @@
+[project]
+name = "treestyles"
+version = "1.0.0"
+description = "Create, organize, and use reusable hierarchical style and outfit prompt presets in ComfyUI."
+license = { text = "MIT License" }
+requires-python = ">=3.9"
+dependencies = []
+classifiers = [
+    "Operating System :: OS Independent",
+]
+
+[project.urls]
+Repository = "https://github.com/SuperMegaMan97/ComfyUI-TreeStyles"
+"Bug Tracker" = "https://github.com/SuperMegaMan97/ComfyUI-TreeStyles/issues"
+
+[tool.comfy]
+PublisherId = "SuperMegaMan97"
+DisplayName = "ComfyUI-TreeStyles"
+Icon = "https://raw.githubusercontent.com/SuperMegaMan97/ComfyUI-TreeStyles/main/icon.webp"
