@@ -1,5 +1,5 @@
 [project]
-name = "ComfyUI-TreeStyles"
+name = "treestyles"
 version = "1.0.1"
 description = "Highly Efficient Branching Styles Node & JSON Creator for ComfyUI."
 license = { text = "MIT License" }
