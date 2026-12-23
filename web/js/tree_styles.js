@@ -29,17 +29,21 @@ const STYLE_CSS = `
 }
 .ts-branch {
     display: flex;
-    flex-wrap: wrap;
+    flex-direction: column;
     gap: 5px;
-    margin-top: 4px;
+    min-width: 0;
 }
 .ts-children {
     margin-left: 10px;
     padding-left: 8px;
     border-left: 2px solid #4e6b9e;
-    margin-top: 4px;
+    min-width: 0;
 }
 .ts-pill {
+    align-self: flex-start;
+    box-sizing: border-box;
+    max-width: 100%;
+    overflow-wrap: anywhere;
     background: #2a2a35;
     color: #d0d0de;
     border: 1px solid #424254;
@@ -235,12 +239,9 @@ app.registerExtension({
                 const keys = Object.keys(mapObj);
                 if (!keys.length) return;
 
-                const row = document.createElement("div");
-                row.className = "ts-branch";
-                mountEl.appendChild(row);
-
-                const activeChildrenMount = document.createElement("div");
-                mountEl.appendChild(activeChildrenMount);
+                const branch = document.createElement("div");
+                branch.className = "ts-branch";
+                mountEl.appendChild(branch);
 
                 for (const key of keys) {
                     const currentPath = [...parentPath, key];
@@ -262,14 +263,14 @@ app.registerExtension({
                         renderTree();
                     });
 
-                    row.appendChild(pill);
+                    branch.appendChild(pill);
 
                     if (isActive) {
                         const children = mapObj[key]?.children;
                         if (children && Object.keys(children).length > 0) {
                             const childBox = document.createElement("div");
                             childBox.className = "ts-children";
-                            activeChildrenMount.appendChild(childBox);
+                            branch.appendChild(childBox);
                             renderBranch(children, currentPath, childBox);
                         }
                     }

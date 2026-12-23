@@ -3,9 +3,8 @@
 <p align="center">
   <img src="https://raw.githubusercontent.com/SuperMegaMan97/ComfyUI-TreeStyles/main/icon.webp" alt="ComfyUI-TreeStyles icon" width="256" />
 </p>
-
 <p align="center">
-  <img src="https://raw.githubusercontent.com/SuperMegaMan97/ComfyUI-TreeStyles/main/example.webp" alt="ComfyUI-TreeStyles icon" width="256" />
+  <img src="https://raw.githubusercontent.com/SuperMegaMan97/ComfyUI-TreeStyles/main/example.webp" alt="ComfyUI-TreeStyles icon" width="720" />
 </p>
 
 **Build, organize, and reuse prompts with a clickable style tree.**
